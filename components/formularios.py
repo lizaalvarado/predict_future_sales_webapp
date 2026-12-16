@@ -68,6 +68,8 @@ def formato_valor(columna: str, valor: Any) -> str:  # noqa: ANN401
         return "Sin registro (se imputa 0)"
     if columna in ("is_new_item", "is_december"):
         return "Sí" if valor else "No"
+    if columna == "item_avg_price_lag_1":
+        return f"{valor:,.2f} ₽"
     if columna in config.HISTORIAL_PAR:
         return f"{valor:,.0f} unidades"
     if columna in config.HISTORIAL_MEDIAS:
@@ -256,19 +258,26 @@ def _precio_una(
         float(precio_par if precio_par is not None
               else catalogo.precio["mediana"]),
     )
+    st.caption(
+        "El modelo usa el **precio promedio del producto en el mes "
+        "anterior** (octubre 2015, en toda la cadena) y cuánto cambió "
+        "respecto a su precio histórico. Cámbialo para simular \"¿qué "
+        "pasaría si…?\"."
+    )
     col_disp, col_precio = st.columns([1, 2])
     disponibilidad = col_disp.selectbox(
-        "Precio del mes anterior",
+        "¿Enviar un precio?",
         options=[DISPONIBLE, config.CODIGO_NA],
         format_func=lambda o: "Usar un precio"
         if o == DISPONIBLE
         else "No disponible (null)",
         key=clave_disp,
-        help="\"No disponible\" envía null y el modelo usa la mediana de "
-        "la categoría.",
+        help="\"Usar un precio\" envía el valor del control de la "
+        "derecha. \"No disponible\" envía null y el modelo usa la "
+        "mediana de precio de la categoría (como con un producto nuevo).",
     )
     precio = col_precio.slider(
-        "Precio (₽)",
+        "Precio del mes anterior (₽)",
         min_value=minimo,
         max_value=maximo,
         step=1.0,
@@ -280,8 +289,7 @@ def _precio_una(
     nueva = catalogo.aplicar_precio(fila, elegido)
     original = formato_valor("item_avg_price_lag_1", precio_par)
     st.caption(
-        f"Precio real del par en octubre 2015: **{original}**"
-        f"{' ₽' if precio_par is not None else ''} · "
+        f"Precio real del producto en octubre 2015: **{original}** · "
         f"Cambio vs. su precio histórico (`delta_price`): "
         f"**{formato_valor('delta_price', _pct(nueva['delta_price']))}**"
     )
@@ -436,8 +444,13 @@ def matriz_varias(catalogo: Catalogo) -> list[dict[str, Any]]:
 
     resultado: list[dict[str, Any]] = []
     with st.expander("4 · Precio", expanded=True):
-        disp_cols = fila_matriz("Precio del mes anterior")
-        precio_cols = fila_matriz("Precio (₽)")
+        st.caption(
+            "Precio promedio del producto en octubre 2015. \"No "
+            "disponible\" envía null (el modelo usa la mediana de la "
+            "categoría)."
+        )
+        disp_cols = fila_matriz("¿Enviar un precio?")
+        precio_cols = fila_matriz("Precio del mes anterior (₽)")
         for i, id_par in enumerate(pares):
             tienda, producto = seleccion[id_par]
             fila = filas[id_par]

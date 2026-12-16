@@ -1,0 +1,36 @@
+# Identidad visual: azul petróleo + ámbar (sobria y distinguible para
+# daltonismo). Tema claro por defecto; el usuario puede cambiar al oscuro
+# desde el menú ⋮ → Settings. Requiere Streamlit >= 1.46.
+
+[server]
+port = 8501
+
+[theme]
+base = "light"
+font = "sans-serif"
+
+[theme.light]
+primaryColor = "#1F6F8B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F4F7"
+textColor = "#1F2933"
+chartCategoricalColors = [
+    "#1F6F8B", "#D9822B", "#5B8E7D", "#8C6BB1", "#C8553D", "#7A8B99",
+]
+chartSequentialColors = [
+    "#E6F0F4", "#C3DBE5", "#9FC5D5", "#7BAFC5", "#5899B5", "#3B84A0",
+    "#2B7894", "#1F6F8B", "#1A5F77", "#154F63",
+]
+
+[theme.dark]
+primaryColor = "#4FA3C7"
+backgroundColor = "#0F1720"
+secondaryBackgroundColor = "#1A2430"
+textColor = "#E5E9EF"
+chartCategoricalColors = [
+    "#4FA3C7", "#E8A85C", "#7FB0A0", "#A88CCB", "#DE7A65", "#9AA9B5",
+]
+chartSequentialColors = [
+    "#1A2430", "#1C3442", "#1E4454", "#215466", "#256478", "#2B758A",
+    "#33869C", "#3E95AE", "#4FA3C7", "#73B8D4",
+]

@@ -1,0 +1,23 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Cachés de Python y herramientas
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Variables de entorno y secretos de Streamlit
+.env
+.streamlit/secrets.toml
+
+# Datos crudos de Kaggle: nunca se suben (sales_train.csv pesa > 100 MB)
+*.csv
+*.zip
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/

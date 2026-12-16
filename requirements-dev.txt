@@ -1,0 +1,4 @@
+# Herramientas de desarrollo (no se necesitan para correr la web app)
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.7

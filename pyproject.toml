@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 79
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W: PEP 8 · F: errores · I: orden de imports · D: docstrings
+# ANN: anotaciones de tipos · UP: sintaxis moderna · B: errores comunes
+select = ["E", "W", "F", "I", "D", "ANN", "UP", "B"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "ANN"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning"]

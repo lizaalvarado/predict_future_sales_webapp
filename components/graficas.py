@@ -33,6 +33,23 @@ def paleta() -> dict[str, Any]:
     return config.PALETA[tema_activo()]
 
 
+def _ejes_meses(fig: go.Figure, meses: list[str], cada: int = 3) -> None:
+    """Muestra una etiqueta de mes cada ``cada`` meses, sin cortarlas.
+
+    Con 34 meses, todas las etiquetas no caben; se muestran ene, abr,
+    jul y oct de cada año (completas) y el resto aparece al pasar el
+    cursor.
+
+    Args:
+        fig: Figura con meses como categorías en el eje X.
+        meses: Etiquetas de los meses, en orden.
+        cada: Cada cuántos meses se muestra una etiqueta.
+    """
+    fig.update_xaxes(
+        tickmode="array", tickvals=meses[::cada], tickangle=0
+    )
+
+
 def mostrar(fig: go.Figure) -> None:
     """Dibuja una figura a todo el ancho.
 
@@ -132,6 +149,7 @@ def serie_mensual(
         ),
         row=2, col=1,
     )
+    _ejes_meses(fig, list(x))
     return _estilo(fig, "Evolución mensual de las ventas", alto=560)
 
 
@@ -196,6 +214,7 @@ def heatmap(matriz: pd.DataFrame, titulo: str) -> go.Figure:
             ygap=1,
         )
     )
+    _ejes_meses(fig, list(matriz.columns))
     alto = max(380, 18 * len(matriz) + 140)
     return _estilo(fig, titulo, alto=alto)
 

@@ -42,11 +42,9 @@ def render() -> None:
     indicadores = data.calcular_kpis(filtrado, ventas)
     nombre_tienda = nombre_producto = None
     if indicadores["tienda_top"] is not None:
-        nombre_tienda = data.recortar(
-            tiendas.at[indicadores["tienda_top"], "etiqueta"], 28
-        )
+        nombre_tienda = tiendas.at[indicadores["tienda_top"], "shop_name"]
         nombre_producto = data.recortar(
-            productos.at[indicadores["producto_top"], "etiqueta"], 28
+            productos.at[indicadores["producto_top"], "item_name"], 60
         )
     kpis.fila_kpis(indicadores, hay_filtros, nombre_tienda, nombre_producto)
 

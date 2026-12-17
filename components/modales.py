@@ -36,10 +36,11 @@ def modal_varias(tabla: pd.DataFrame) -> None:
     """Muestra la tabla de resultados de varias combinaciones.
 
     Args:
-        tabla: Columnas Par, Tienda, Producto, Predicción, Fecha, UUID y
-            Error.
+        tabla: Columnas Par, Tienda, Producto, Predicción, Error, Fecha y
+            UUID. El Error va junto a la predicción para que se vea sin
+            desplazar la tabla.
     """
-    exitosas = int(tabla["Predicción (unidades)"].notna().sum())
+    exitosas = int((tabla["Error"] == "").sum())
     st.markdown(
         f"**{exitosas} de {len(tabla)}** pares predichos correctamente."
     )
@@ -48,9 +49,13 @@ def modal_varias(tabla: pd.DataFrame) -> None:
         hide_index=True,
         width="stretch",
         column_config={
-            "Predicción (unidades)": st.column_config.NumberColumn(
-                format="%.2f"
+            "Par": st.column_config.TextColumn(width="small"),
+            "Tienda": st.column_config.TextColumn(width="medium"),
+            "Producto": st.column_config.TextColumn(width="medium"),
+            "Predicción (unidades)": st.column_config.TextColumn(
+                width="small"
             ),
+            "Error": st.column_config.TextColumn(width="medium"),
         },
     )
     if exitosas < len(tabla):

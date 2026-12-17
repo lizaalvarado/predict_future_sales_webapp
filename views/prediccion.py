@@ -146,16 +146,21 @@ def _tabla_resultados(
         respuesta: Lista devuelta por ``/predict_multiple_rows``.
 
     Returns:
-        Tabla con Par, Tienda, Producto, Predicción, Fecha, UUID y Error.
+        Tabla con Par, Tienda, Producto, Predicción, Error, Fecha y UUID.
+        La predicción es texto con 2 decimales, o "—" si la fila falló.
     """
     return pd.DataFrame(
         {
             "Par": [f"Par {i + 1}" for i in range(len(pares))],
             "Tienda": [p["tienda"] for p in pares],
             "Producto": [p["producto"] for p in pares],
-            "Predicción (unidades)": [r["item_cnt_month"] for r in respuesta],
+            "Predicción (unidades)": [
+                "—" if r["item_cnt_month"] is None
+                else f"{r['item_cnt_month']:.2f}"
+                for r in respuesta
+            ],
+            "Error": [r["error"] or "" for r in respuesta],
             "Fecha": [api.formato_fecha(r["timestamp"]) for r in respuesta],
             "UUID": [r["uuid"] for r in respuesta],
-            "Error": [r["error"] or "" for r in respuesta],
         }
     )

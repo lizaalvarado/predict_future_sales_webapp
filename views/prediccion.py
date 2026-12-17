@@ -126,7 +126,8 @@ def _vista_varias(catalogo: formularios.Catalogo) -> None:
              "producto": pares[0]["producto"]},
         ]
 
-    if st.button(f"Predecir {len(filas)} pares", type="primary"):
+    sustantivo = "par" if len(filas) == 1 else "pares"
+    if st.button(f"Predecir {len(filas)} {sustantivo}", type="primary"):
         with st.spinner("Consultando el API…"):
             resultado = api.predecir_varias(filas)
         if not resultado.ok:

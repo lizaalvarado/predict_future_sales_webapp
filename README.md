@@ -202,7 +202,7 @@ es el más vendido en 2015 entre los de `test.csv`, sin contar la bolsa de compr
 Matriz donde cada **fila es una variable** y cada **columna un par** ("Par 1", "Par 2", …), con las mismas secciones. El
 precio usa un campo numérico, porque un slider no cabe en una columna angosta. Los botones **➕ / ➖** agregan un par típico
 o quitan el último (de 1 a 8). **Predecir n pares** (*Predecir 1 par* si hay uno) llama a `/predict_multiple_rows` y abre un modal con una tabla: par,
-tienda, producto, predicción, fecha, UUID y error.
+tienda, producto, predicción ("—" si la fila falló), error, fecha y UUID.
 
 En **"Opciones de prueba"** se puede agregar al lote una fila inválida (sin `shop_id`), para demostrar que el API marca el
 error en esa fila sin detener las demás.
@@ -248,4 +248,34 @@ ruff check .       # PEP 8 (79 caracteres), tipos y docstrings estilo Google
 
 ## Capturas
 
-*(Se agregan en la Fase D, en `docs/capturas/`.)*
+Capturas de la app corriendo con el API (`docs/capturas/`).
+
+### Dashboard — tema claro
+![Dashboard en tema claro](docs/capturas/dashboard_claro.png)
+
+### Dashboard — tema oscuro
+![Dashboard en tema oscuro](docs/capturas/dashboard_oscuro.png)
+
+### Predicción de una combinación
+Formulario con la combinación típica (tienda 31 × *Grand Theft Auto V* para PC).
+
+![Formulario de una combinación](docs/capturas/prediccion_una.png)
+
+Modal con la respuesta del API: 9.47 unidades, fecha y hora de la solicitud y UUID.
+
+![Modal con el resultado de una combinación](docs/capturas/prediccion_una_modal.png)
+
+### Predicción de varias combinaciones
+Matriz con 3 pares (columnas) y la sección *Tienda y producto* abierta.
+
+![Matriz de varias combinaciones](docs/capturas/prediccion_varias.png)
+
+Modal con los resultados del lote. Se agregó la fila inválida de prueba (sin `shop_id`): el API predice los otros 3
+pares y marca el error solo en esa fila.
+
+![Modal con los resultados de varias combinaciones](docs/capturas/prediccion_varias_modal.png)
+
+### Swagger del API
+Documentación interactiva del API en `http://127.0.0.1:8000/docs`.
+
+![Swagger del API](docs/capturas/swagger.png)

@@ -51,16 +51,24 @@ def _ejes_meses(fig: go.Figure, meses: list[str], cada: int = 3) -> None:
 
 
 def mostrar(fig: go.Figure) -> None:
-    """Dibuja una figura a todo el ancho.
+    """Dibuja una figura a todo el ancho con el tema de Streamlit.
+
+    El navegador aplica los colores de textos, ejes y cuadrícula del tema
+    activo, así que se adaptan al instante cuando el usuario cambia de
+    tema (``st.context.theme`` reporta el tema anterior durante el
+    cambio).
 
     Args:
         fig: Figura de Plotly.
     """
-    st.plotly_chart(fig, width="stretch", theme=None)
+    st.plotly_chart(fig, width="stretch", theme="streamlit")
 
 
 def _estilo(fig: go.Figure, titulo: str, alto: int = 420) -> go.Figure:
-    """Aplica la plantilla, colores y márgenes del tema activo.
+    """Aplica el título, el alto, los márgenes y la leyenda.
+
+    Los colores de textos y cuadrícula no se fijan aquí: los pone el tema
+    de Streamlit en el navegador (ver ``mostrar``).
 
     Args:
         fig: Figura a estilizar.
@@ -70,20 +78,15 @@ def _estilo(fig: go.Figure, titulo: str, alto: int = 420) -> go.Figure:
     Returns:
         La misma figura, estilizada.
     """
-    p = paleta()
     fig.update_layout(
-        template=p["plantilla"],
         title={"text": titulo, "x": 0, "xanchor": "left"},
         height=alto,
         margin={"l": 10, "r": 20, "t": 60, "b": 10},
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font={"color": p["texto"]},
         legend={"orientation": "h", "y": 1.02, "x": 1, "xanchor": "right"},
         hoverlabel={"namelength": -1},
     )
-    fig.update_xaxes(gridcolor=p["rejilla"], zeroline=False)
-    fig.update_yaxes(gridcolor=p["rejilla"], zeroline=False)
+    fig.update_xaxes(zeroline=False)
+    fig.update_yaxes(zeroline=False)
     return fig
 
 

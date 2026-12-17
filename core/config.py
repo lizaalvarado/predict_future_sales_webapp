@@ -140,27 +140,23 @@ PALETA = {
         "acento": "#D9822B",
         "texto": "#1F2933",
         "texto_suave": "#5F6B76",
-        "rejilla": "#E3E8ED",
         "fondo": "#FFFFFF",
         "serie": [
             "#1F6F8B", "#D9822B", "#5B8E7D", "#8C6BB1", "#C8553D",
             "#7A8B99",
         ],
         "secuencial": ["#E6F0F4", "#1F6F8B"],
-        "plantilla": "plotly_white",
     },
     "dark": {
         "principal": "#4FA3C7",
         "acento": "#E8A85C",
         "texto": "#E5E9EF",
         "texto_suave": "#A7B1BC",
-        "rejilla": "#2A3644",
         "fondo": "#0F1720",
         "serie": [
             "#4FA3C7", "#E8A85C", "#7FB0A0", "#A88CCB", "#DE7A65",
             "#9AA9B5",
         ],
         "secuencial": ["#1A2430", "#4FA3C7"],
-        "plantilla": "plotly_dark",
     },
 }

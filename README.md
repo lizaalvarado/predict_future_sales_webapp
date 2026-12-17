@@ -201,7 +201,7 @@ es el más vendido en 2015 entre los de `test.csv`, sin contar la bolsa de compr
 ### Varias combinaciones
 Matriz donde cada **fila es una variable** y cada **columna un par** ("Par 1", "Par 2", …), con las mismas secciones. El
 precio usa un campo numérico, porque un slider no cabe en una columna angosta. Los botones **➕ / ➖** agregan un par típico
-o quitan el último (de 1 a 8). **Predecir n pares** llama a `/predict_multiple_rows` y abre un modal con una tabla: par,
+o quitan el último (de 1 a 8). **Predecir n pares** (*Predecir 1 par* si hay uno) llama a `/predict_multiple_rows` y abre un modal con una tabla: par,
 tienda, producto, predicción, fecha, UUID y error.
 
 En **"Opciones de prueba"** se puede agregar al lote una fila inválida (sin `shop_id`), para demostrar que el API marca el
@@ -221,8 +221,10 @@ error en esa fila sin detener las demás.
 ## Identidad visual
 
 Paleta sobria, azul petróleo + ámbar, con buen contraste y distinguible para daltonismo. Se definen el **tema claro** (por
-defecto) y el **tema oscuro** en `.streamlit/config.toml`; se cambia desde el menú ⋮ → *Settings*. Las gráficas detectan el
-tema con `st.context.theme.type` y usan su paleta y plantilla de Plotly.
+defecto) y el **tema oscuro** en `.streamlit/config.toml`; se cambia desde el menú ⋮ → *Settings*. Las gráficas usan el tema
+de Streamlit en Plotly (`theme="streamlit"`): textos, ejes y cuadrícula toman los colores del tema activo en el navegador y
+se adaptan al instante al cambiarlo. Los colores de las series salen de la paleta del tema detectado con
+`st.context.theme.type`.
 
 | Uso | Tema claro | Tema oscuro |
 |---|---|---|
